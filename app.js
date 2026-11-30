@@ -2,8 +2,8 @@
 // ☕ VARSAYILAN AYARLAR + URL (?d=...) İLE KİŞİYE ÖZEL LİNK DESTEĞİ
 // ==============================================================================
 const DEFAULT_CONFIG = {
-    herName: "Zeynep",
-    hisName: "Ali",
+    herName: "Defne",
+    hisName: "Emre",
     whatsappPhone: "",
     headline: "Sıradan bir mesaj atmak istemedim.",
     subtitle: "İğneyi plağa bırak, 30 saniyelik mini bir sürprizim var.",
@@ -194,12 +194,21 @@ const DATE_CONFIG = loadConfigFromUrl();
         return `Date fişim kesildi! ☕✨\n• Mekan: ${state.place}\n• Gün: ${state.day}\n• Vibe: ${state.vibe}\n• Hesap: 0,00 ₺ (Senden :))`;
     }
 
+    function normalizePhone(raw) {
+        let d = (raw || '').replace(/\D/g, '');
+        if (!d) return '';
+        if (d.startsWith('00')) d = d.slice(2);
+        if (d.length === 11 && d.startsWith('0')) d = '90' + d.slice(1);
+        else if (d.length === 10 && d.startsWith('5')) d = '90' + d;
+        return d;
+    }
+
     $('sendWaBtn').addEventListener('click', () => {
         const msg = encodeURIComponent(buildMessage());
-        const phone = (DATE_CONFIG.whatsappPhone || '').replace(/\D/g, '');
+        const phone = normalizePhone(DATE_CONFIG.whatsappPhone);
         const url = phone
-            ? `https://wa.me/${phone}?text=${msg}`
-            : `https://wa.me/?text=${msg}`;
+            ? `https://api.whatsapp.com/send?phone=${phone}&text=${msg}`
+            : `https://api.whatsapp.com/send?text=${msg}`;
         window.open(url, '_blank', 'noopener');
     });
 
