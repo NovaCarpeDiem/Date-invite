@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2.0">
+    <link rel="stylesheet" href="style.css?v=3.0">
 </head>
 <body>
     <!-- Editorial Top Strip -->
@@ -21,6 +21,13 @@
         </div>
         <span class="mono-tag" id="topStatus">BEKLİYOR</span>
     </header>
+
+    <!-- Optional Audio / Spotify Mini Strip (shown only if songUrl is provided) -->
+    <div class="music-bar" id="musicBar" hidden>
+        <button type="button" class="mono-tag music-toggle" id="audioToggleBtn" hidden>♫ MÜZİK: AÇIK</button>
+        <div class="spotify-wrap" id="spotifyWrap" hidden></div>
+        <audio id="customAudio" loop preload="none"></audio>
+    </div>
 
     <main class="desk">
         <!-- SCENE 1: TACTILE VINYL PLAYER INTRO -->
@@ -155,6 +162,11 @@
                         </div>
                     </div>
 
+                    <div class="control-block">
+                        <label class="mono-label" for="extraNoteInput">04 / EKSTRA NOTUN VAR MI? (İSTEĞE BAĞLI)</label>
+                        <input type="text" id="extraNoteInput" class="mixer-input" maxlength="90" placeholder="Örn: Saat 19:00 uyar, tatlı kesin olsun...">
+                    </div>
+
                     <button type="button" class="btn-vermilion full-w" id="printReceiptBtn">
                         Fişi Yazdır &amp; Onayla ↵
                     </button>
@@ -172,6 +184,7 @@
                         <div class="r-row"><span>MEKAN</span><strong id="rPlace">3. Nesil Kahveci</strong></div>
                         <div class="r-row"><span>GÜN</span><strong id="rDay">Cuma Akşamı</strong></div>
                         <div class="r-row"><span>VİBE</span><strong id="rVibe">Sakin &amp; Keyifli</strong></div>
+                        <div class="r-row" id="rNoteRow" hidden><span>NOT</span><strong id="rNote"></strong></div>
                         <div class="r-line"></div>
                         <div class="r-row r-total"><span>TOPLAM</span><strong>0,00 ₺ (BENDEN)</strong></div>
                     </div>
@@ -194,6 +207,7 @@
                         <div class="r-row"><span>MEKAN</span><strong id="fPlace">3. Nesil Kahveci</strong></div>
                         <div class="r-row"><span>GÜN</span><strong id="fDay">Cuma Akşamı</strong></div>
                         <div class="r-row"><span>VİBE</span><strong id="fVibe">Sakin &amp; Keyifli</strong></div>
+                        <div class="r-row" id="fNoteRow" hidden><span>NOT</span><strong id="fNote"></strong></div>
                         <div class="r-row"><span>İPTAL HAKKI</span><strong>YOK :)</strong></div>
                         <div class="r-line"></div>
                         <div class="r-row r-total"><span>TOPLAM</span><strong>0,00 ₺ (BENDEN)</strong></div>
@@ -211,6 +225,6 @@
         </section>
     </main>
 
-    <script src="app.js?v=2.0"></script>
+    <script src="app.js?v=3.0"></script>
 </body>
 </html>

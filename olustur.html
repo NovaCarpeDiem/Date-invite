@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2.0">
+    <link rel="stylesheet" href="style.css?v=3.0">
     <style>
         .builder-wrap {
             width: 100%;
@@ -143,7 +143,11 @@
                     </div>
                     <div class="b-field">
                         <label for="baseUrl">GITHUB PAGES SİTE LİNKİ (OPSİYONEL)</label>
-                        <input id="baseUrl" type="url" placeholder="https://kullanici.github.io/date-invite/">
+                        <input id="baseUrl" type="url" placeholder="https://kullanici.github.io/Date-invite/">
+                    </div>
+                    <div class="b-field full">
+                        <label for="songUrl">ŞARKI LİNKİ — SPOTIFY VEYA MP3 (OPSİYONEL)</label>
+                        <input id="songUrl" type="url" placeholder="https://open.spotify.com/track/... veya https://.../sarki.mp3">
                     </div>
 
                     <div class="b-divider"></div>
@@ -229,6 +233,7 @@
                     herName: $('herName').value.trim() || 'Defne',
                     hisName: $('hisName').value.trim() || 'Emre',
                     whatsappPhone: normalizePhone($('whatsappPhone').value.trim()),
+                    songUrl: $('songUrl').value.trim(),
                     headline: $('headline').value.trim(),
                     question: $('question').value.trim(),
                     cards: [$('card1').value.trim(), $('card2').value.trim(), $('card3').value.trim()],

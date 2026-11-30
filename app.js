@@ -5,6 +5,7 @@ const DEFAULT_CONFIG = {
     herName: "Defne",
     hisName: "Emre",
     whatsappPhone: "",
+    songUrl: "",
     headline: "Sıradan bir mesaj atmak istemedim.",
     subtitle: "İğneyi plağa bırak, 30 saniyelik mini bir sürprizim var.",
     cards: [
@@ -45,8 +46,74 @@ const DATE_CONFIG = loadConfigFromUrl();
         place: DATE_CONFIG.places[0],
         day: DATE_CONFIG.days[0],
         vibe: "Sakin & Keyifli",
+        note: "",
         noClicks: 0,
     };
+
+    // Synthesize realistic vinyl needle drop + warm crackle via Web Audio API (0 KB assets)
+    function playVinylNeedleSound() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            const dur = 0.9;
+            const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+            const ch = buf.getChannelData(0);
+
+            for (let i = 0; i < ch.length; i++) {
+                const t = i / ctx.sampleRate;
+                // Soft warm needle thump at t=0.04s
+                const thump = t < 0.12 ? Math.sin(t * 2 * Math.PI * 68) * Math.exp(-t * 36) * 0.28 : 0;
+                // Subtle surface hiss
+                const hiss = (Math.random() * 2 - 1) * 0.018 * Math.min(1, t * 8) * Math.exp(-t * 1.4);
+                // Sparse organic vinyl crackle pops
+                const pop = Math.random() > 0.9965 ? (Math.random() * 2 - 1) * 0.22 : 0;
+                ch[i] = thump + hiss + pop;
+            }
+
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 1800;
+            filter.Q.value = 0.7;
+            src.connect(filter);
+            filter.connect(ctx.destination);
+            src.start();
+            setTimeout(() => ctx.close().catch(() => {}), 1200);
+        } catch {
+            // Audio blocked or unsupported — ignore gracefully
+        }
+    }
+
+    // Optional Spotify embed or direct MP3 playback
+    function extractSpotifyTrackId(url) {
+        if (!url) return null;
+        const m = url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/([A-Za-z0-9]+)/);
+        return m ? m[1] : null;
+    }
+
+    const spotifyTrackId = extractSpotifyTrackId(DATE_CONFIG.songUrl);
+    const hasDirectAudio = Boolean(DATE_CONFIG.songUrl && !spotifyTrackId);
+    const customAudio = $('customAudio');
+
+    if (spotifyTrackId) {
+        $('musicBar').hidden = false;
+        $('spotifyWrap').hidden = false;
+        $('spotifyWrap').innerHTML = `<iframe src="https://open.spotify.com/embed/track/${spotifyTrackId}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+    } else if (hasDirectAudio) {
+        customAudio.src = DATE_CONFIG.songUrl;
+        $('musicBar').hidden = false;
+        $('audioToggleBtn').hidden = false;
+        $('audioToggleBtn').addEventListener('click', () => {
+            if (customAudio.paused) {
+                customAudio.play().then(() => { $('audioToggleBtn').textContent = '♫ MÜZİK: AÇIK'; }).catch(() => {});
+            } else {
+                customAudio.pause();
+                $('audioToggleBtn').textContent = '♫ MÜZİK: KAPALI';
+            }
+        });
+    }
 
     // Hydrate dynamic content from URL / config
     const coupleUpper = `${DATE_CONFIG.herName.toLocaleUpperCase('tr-TR')} × ${DATE_CONFIG.hisName.toLocaleUpperCase('tr-TR')}`;
@@ -107,13 +174,17 @@ const DATE_CONFIG = loadConfigFromUrl();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // SCENE 1: Drop tonearm & spin vinyl, then glide to Scene 2
+    // SCENE 1: Drop tonearm, play vinyl crackle (+ optional audio) & spin vinyl, then glide to Scene 2
     $('dropNeedleBtn').addEventListener('click', () => {
+        playVinylNeedleSound();
+        if (hasDirectAudio) {
+            customAudio.play().then(() => { $('audioToggleBtn').textContent = '♫ MÜZİK: AÇIK'; }).catch(() => {});
+        }
         $('tonearm').classList.add('dropped');
         $('vinylDisc').classList.add('spinning');
         $('topStatus').textContent = 'ÇALIYOR ▶';
         $('dropNeedleBtn').disabled = true;
-        setTimeout(() => goScene(2, 'ADIM 01 / 03'), 750);
+        setTimeout(() => goScene(2, 'ADIM 01 / 03'), 800);
     });
 
     // SCENE 2: Flip 3 coasters to unlock the question
@@ -160,8 +231,19 @@ const DATE_CONFIG = loadConfigFromUrl();
         $('fPlace').textContent = state.place;
         $('fDay').textContent = state.day;
         $('fVibe').textContent = state.vibe;
+
+        const hasNote = state.note.length > 0;
+        $('rNoteRow').hidden = !hasNote;
+        $('fNoteRow').hidden = !hasNote;
+        $('rNote').textContent = state.note;
+        $('fNote').textContent = state.note;
     }
     syncReceipt();
+
+    $('extraNoteInput').addEventListener('input', (e) => {
+        state.note = e.target.value.trim();
+        syncReceipt();
+    });
 
     document.querySelectorAll('.tactile-grid').forEach((grid) => {
         const group = grid.dataset.group;
@@ -191,7 +273,10 @@ const DATE_CONFIG = loadConfigFromUrl();
     $('backEditBtn').addEventListener('click', () => goScene(3, 'MİKSER AÇIK'));
 
     function buildMessage() {
-        return `Date fişim kesildi! ☕✨\n• Mekan: ${state.place}\n• Gün: ${state.day}\n• Vibe: ${state.vibe}\n• Hesap: 0,00 ₺ (Senden :))`;
+        let txt = `Date fişim kesildi! ☕✨\n• Mekan: ${state.place}\n• Gün: ${state.day}\n• Vibe: ${state.vibe}`;
+        if (state.note) txt += `\n• Notum: ${state.note}`;
+        txt += `\n• Hesap: 0,00 ₺ (Senden :))`;
+        return txt;
     }
 
     function normalizePhone(raw) {
