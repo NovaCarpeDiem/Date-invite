@@ -283,6 +283,7 @@ const DATE_CONFIG = loadConfigFromUrl();
         let d = (raw || '').replace(/\D/g, '');
         if (!d) return '';
         if (d.startsWith('00')) d = d.slice(2);
+        if (d.startsWith('900') && d.length === 13) d = '90' + d.slice(3);
         if (d.length === 11 && d.startsWith('0')) d = '90' + d.slice(1);
         else if (d.length === 10 && d.startsWith('5')) d = '90' + d;
         return d;
@@ -292,8 +293,8 @@ const DATE_CONFIG = loadConfigFromUrl();
         const msg = encodeURIComponent(buildMessage());
         const phone = normalizePhone(DATE_CONFIG.whatsappPhone);
         const url = phone
-            ? `https://api.whatsapp.com/send?phone=${phone}&text=${msg}`
-            : `https://api.whatsapp.com/send?text=${msg}`;
+            ? `https://wa.me/${phone}?text=${msg}`
+            : `https://wa.me/?text=${msg}`;
         window.open(url, '_blank', 'noopener');
     });
 
