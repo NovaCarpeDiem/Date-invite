@@ -1,0 +1,699 @@
+/* ==============================================================================
+   ☕ SUNLIT EDITORIAL VINYL & THERMAL RECEIPT DATE PANEL
+   Warm Alabaster Cream, Espresso Ink, Vermilion Red & Swiss Monospace Craft.
+   100% GPU transform/opacity — zero lag on mobile & desktop.
+   ============================================================================== */
+
+:root {
+    --cream: #f6f1e7;
+    --paper: #fffdf8;
+    --ink: #171412;
+    --ink-soft: #5c544d;
+    --ink-dim: #958b81;
+    --vermilion: #e0432b;
+    --vermilion-dark: #bc321d;
+    --butter: #f2c249;
+    --sage: #275842;
+    --line: rgba(23, 20, 18, 0.12);
+
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'Space Mono', Consolas, monospace;
+
+    --spring: cubic-bezier(0.28, 1.38, 0.56, 1);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background-color: var(--cream);
+    background-image: radial-gradient(rgba(23, 20, 18, 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: var(--sans);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==============================================================================
+   TOP EDITORIAL STRIP
+   ============================================================================== */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 28px;
+    background: rgba(246, 241, 231, 0.92);
+    border-bottom: 1px solid var(--line);
+}
+
+.mono-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+}
+
+.progress-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.p-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(23, 20, 18, 0.16);
+    transition: transform 0.35s var(--spring), background 0.25s ease;
+}
+
+.p-dot.active {
+    background: var(--vermilion);
+    transform: scale(1.3);
+}
+
+.p-dot.done {
+    background: var(--ink);
+}
+
+/* ==============================================================================
+   MAIN DESK & SCENES
+   ============================================================================== */
+.desk {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 36px 20px 60px;
+}
+
+.scene {
+    width: 100%;
+    max-width: 920px;
+    animation: sceneIn 0.55s var(--ease) both;
+}
+
+@keyframes sceneIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+}
+
+.eyebrow.vermilion {
+    color: var(--vermilion);
+}
+
+.editorial-h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 4.4rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+}
+
+.editorial-h1 em {
+    font-style: italic;
+    color: var(--vermilion);
+}
+
+.editorial-h2 {
+    font-family: var(--serif);
+    font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+
+/* ==============================================================================
+   TACTILE BUTTONS
+   ============================================================================== */
+.btn-ink,
+.btn-vermilion,
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--ink);
+    transition: transform 0.28s var(--spring), box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-ink {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 5px 0 rgba(23, 20, 18, 0.2);
+}
+
+.btn-vermilion {
+    background: var(--vermilion);
+    color: #fff;
+    border-color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-outline {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-ink:hover,
+.btn-vermilion:hover,
+.btn-outline:hover {
+    transform: translate(-1px, -2px);
+}
+
+.btn-ink:active,
+.btn-vermilion:active,
+.btn-outline:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--vermilion);
+}
+
+.btn-ghost {
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 8px;
+}
+.btn-ghost:hover { color: var(--ink); }
+
+.full-w { width: 100%; margin-top: 8px; }
+
+/* ==============================================================================
+   SCENE 1: VINYL TURNTABLE DECK
+   ============================================================================== */
+.vinyl-deck {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 26px;
+    box-shadow: 10px 10px 0 var(--ink);
+    padding: 44px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 44px;
+    align-items: center;
+}
+
+.vinyl-platter {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    border-radius: 22px;
+    background: #ece5d8;
+    border: 1.5px solid var(--ink);
+    display: grid;
+    place-items: center;
+}
+
+.vinyl-disc {
+    position: relative;
+    width: 212px;
+    height: 212px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #262321 0%, #11100f 55%, #1d1a18 100%);
+    border: 2px solid #0a0908;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+}
+
+.vinyl-disc.spinning {
+    animation: spinDisc 2.6s linear infinite;
+}
+
+@keyframes spinDisc {
+    to { transform: rotate(360deg); }
+}
+
+.vinyl-grooves {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle at center,
+        transparent 0 4px,
+        rgba(255, 255, 255, 0.045) 4px 5px
+    );
+}
+
+.vinyl-label {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--vermilion);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    z-index: 1;
+    border: 1.5px solid #171412;
+}
+
+.vinyl-label strong {
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.vinyl-spindle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1.5px solid var(--ink);
+    z-index: 2;
+}
+
+.tonearm {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 28px;
+    height: 145px;
+    transform-origin: 14px 14px;
+    transform: rotate(-28deg);
+    transition: transform 0.65s var(--spring);
+    pointer-events: none;
+}
+
+.tonearm.dropped {
+    transform: rotate(16deg);
+}
+
+.tonearm-base {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+}
+
+.tonearm-stick {
+    width: 4px;
+    height: 102px;
+    margin: -2px auto 0;
+    background: var(--ink);
+    border-radius: 2px;
+}
+
+.tonearm-head {
+    width: 14px;
+    height: 20px;
+    margin: -2px auto 0;
+    border-radius: 4px;
+    background: var(--vermilion);
+    border: 1.5px solid var(--ink);
+}
+
+.deck-sub {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    margin-bottom: 26px;
+    max-width: 380px;
+}
+
+/* ==============================================================================
+   SCENE 2: 3D FLIPPING COASTER CARDS + QUESTION SHEET
+   ============================================================================== */
+.scene-head {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.coaster-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.coaster {
+    background: none;
+    border: none;
+    perspective: 900px;
+    height: 196px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.coaster-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s var(--spring);
+}
+
+.coaster.flipped .coaster-inner {
+    transform: rotateY(180deg);
+}
+
+.coaster-front,
+.coaster-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    border: 1.5px solid var(--ink);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.coaster-front {
+    background: var(--paper);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.coaster:hover:not(.flipped) .coaster-front {
+    background: #fff8e6;
+}
+
+.coaster-back {
+    background: var(--ink);
+    color: var(--paper);
+    transform: rotateY(180deg);
+    box-shadow: 6px 6px 0 var(--vermilion);
+}
+
+.mono-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--vermilion);
+}
+
+.coaster-tap {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+}
+
+.coaster-back p {
+    font-size: 0.96rem;
+    line-height: 1.5;
+}
+
+.question-sheet {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 8px 8px 0 var(--ink);
+    padding: 36px 28px;
+    text-align: center;
+    animation: sceneIn 0.5s var(--spring) both;
+}
+
+.answer-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.error-toast {
+    margin-top: 18px;
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: #fff1ee;
+    border: 1.5px dashed var(--vermilion);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--vermilion-dark);
+    animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+/* ==============================================================================
+   SCENE 3: SWISS DATE MIXER + LIVE THERMAL RECEIPT
+   ============================================================================== */
+.mixer-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.85fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.mixer-controls {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 8px 8px 0 var(--ink);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.control-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mono-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+}
+
+.tactile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.tactile-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.t-key {
+    padding: 12px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--ink);
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--ink);
+    transition: transform 0.2s var(--spring), background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.t-key:hover { background: #fff9ec; }
+
+.t-key.active {
+    background: var(--butter);
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--ink);
+}
+
+.slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mono-val {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--vermilion);
+    font-weight: 700;
+}
+
+.swiss-slider {
+    width: 100%;
+    accent-color: var(--vermilion);
+    cursor: pointer;
+    height: 6px;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-dim);
+}
+
+/* ==============================================================================
+   THERMAL RECEIPT PAPER + SLAMMING RUBBER STAMP
+   ============================================================================== */
+.receipt-slot {
+    position: relative;
+    padding-top: 12px;
+}
+
+.slot-mouth {
+    height: 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    margin: 0 8px;
+}
+
+.receipt-paper {
+    position: relative;
+    margin: -6px 18px 0;
+    background: var(--paper);
+    border-left: 1.5px solid var(--ink);
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 2px dashed var(--ink);
+    padding: 26px 22px 24px;
+    font-family: var(--mono);
+    box-shadow: 0 18px 34px rgba(23, 20, 18, 0.14);
+}
+
+.receipt-paper.printed {
+    animation: printSlide 0.72s var(--ease) both;
+}
+
+@keyframes printSlide {
+    0% { opacity: 0; transform: translateY(-48px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.r-head {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.r-head strong {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+}
+
+.r-line {
+    border-top: 1.5px dashed rgba(23, 20, 18, 0.25);
+    margin: 14px 0;
+}
+
+.r-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11.5px;
+    padding: 5px 0;
+}
+
+.r-row span { color: var(--ink-soft); }
+.r-row strong { text-align: right; color: var(--ink); }
+.r-total strong { color: var(--vermilion); }
+
+.r-barcode {
+    margin-top: 18px;
+    text-align: center;
+    letter-spacing: 2px;
+    font-size: 16px;
+    color: var(--ink);
+    opacity: 0.7;
+}
+
+.r-foot {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-soft);
+}
+
+.rubber-stamp {
+    position: absolute;
+    bottom: 58px;
+    right: 16px;
+    padding: 5px 10px;
+    border: 2.5px solid var(--vermilion);
+    border-radius: 6px;
+    color: var(--vermilion);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    transform: rotate(-10deg);
+    opacity: 0;
+    animation: stampSlam 0.45s var(--spring) 0.55s forwards;
+}
+
+@keyframes stampSlam {
+    0% { opacity: 0; transform: scale(2.4) rotate(-22deg); }
+    70% { opacity: 1; transform: scale(0.92) rotate(-9deg); }
+    100% { opacity: 0.92; transform: scale(1) rotate(-10deg); }
+}
+
+.final-wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.final-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@media (max-width: 760px) {
+    .vinyl-deck, .mixer-layout, .coaster-grid {
+        grid-template-columns: 1fr;
+    }
+    .vinyl-deck { padding: 28px 22px; text-align: center; }
+    .vinyl-platter { margin: 0 auto; }
+    .deck-sub { margin-inline: auto; }
+    .coaster { height: 150px; }
+}

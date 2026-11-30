@@ -1,0 +1,212 @@
+// ==============================================================================
+// ☕ VARSAYILAN AYARLAR + URL (?d=...) İLE KİŞİYE ÖZEL LİNK DESTEĞİ
+// ==============================================================================
+const DEFAULT_CONFIG = {
+    herName: "Zeynep",
+    hisName: "Ali",
+    whatsappPhone: "",
+    headline: "Sıradan bir mesaj atmak istemedim.",
+    subtitle: "İğneyi plağa bırak, 30 saniyelik mini bir sürprizim var.",
+    cards: [
+        "Uzun zamandır aklımdaydı ama doğru anı bekledim.",
+        "Seninle sohbet ederken zaman gerçekten çok hızlı geçiyor.",
+        "Bunu güzel bir buluşmayla taçlandıralım dedim.",
+    ],
+    question: "Benimle bir date'e çıkar mısın?",
+    places: ["3. Nesil Kahveci", "İtalyan Restoranı", "Sahil & Gün Batımı", "Butik Sinema"],
+    days: ["Cuma Akşamı", "Cumartesi", "Pazar"],
+};
+
+function loadConfigFromUrl() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const raw = params.get("d") || (window.location.hash.startsWith("#d=") ? window.location.hash.slice(3) : "");
+        if (!raw) return { ...DEFAULT_CONFIG };
+        const json = decodeURIComponent(escape(atob(decodeURIComponent(raw))));
+        const parsed = JSON.parse(json);
+        return {
+            ...DEFAULT_CONFIG,
+            ...parsed,
+            cards: Array.isArray(parsed.cards) && parsed.cards.length === 3 ? parsed.cards : DEFAULT_CONFIG.cards,
+            places: Array.isArray(parsed.places) && parsed.places.length > 0 ? parsed.places : DEFAULT_CONFIG.places,
+            days: Array.isArray(parsed.days) && parsed.days.length > 0 ? parsed.days : DEFAULT_CONFIG.days,
+        };
+    } catch {
+        return { ...DEFAULT_CONFIG };
+    }
+}
+
+const DATE_CONFIG = loadConfigFromUrl();
+
+(function () {
+    const $ = (id) => document.getElementById(id);
+
+    const state = {
+        place: DATE_CONFIG.places[0],
+        day: DATE_CONFIG.days[0],
+        vibe: "Sakin & Keyifli",
+        noClicks: 0,
+    };
+
+    // Hydrate dynamic content from URL / config
+    const coupleUpper = `${DATE_CONFIG.herName.toLocaleUpperCase('tr-TR')} × ${DATE_CONFIG.hisName.toLocaleUpperCase('tr-TR')}`;
+    document.title = `SIDE A · ${DATE_CONFIG.herName} İçin Özel Davet`;
+    $('vinylName').textContent = DATE_CONFIG.herName.toLocaleUpperCase('tr-TR');
+    $('rCouple').textContent = coupleUpper;
+    $('fCouple').textContent = coupleUpper;
+
+    const h1 = document.querySelector('#scene1 .editorial-h1');
+    if (h1 && DATE_CONFIG.headline) h1.textContent = DATE_CONFIG.headline;
+    const sub = document.querySelector('#scene1 .deck-sub');
+    if (sub && DATE_CONFIG.subtitle) sub.textContent = DATE_CONFIG.subtitle;
+
+    const qH2 = document.querySelector('#questionSheet .editorial-h2');
+    if (qH2 && DATE_CONFIG.question) qH2.textContent = DATE_CONFIG.question;
+
+    document.querySelectorAll('.coaster .coaster-back p').forEach((p, idx) => {
+        if (DATE_CONFIG.cards[idx]) p.textContent = DATE_CONFIG.cards[idx];
+    });
+
+    // Hydrate Places & Days buttons dynamically
+    const placeGrid = document.querySelector('.tactile-grid[data-group="place"]');
+    if (placeGrid) {
+        placeGrid.innerHTML = '';
+        DATE_CONFIG.places.forEach((p, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 't-key' + (i === 0 ? ' active' : '');
+            btn.dataset.val = p;
+            btn.textContent = p;
+            placeGrid.appendChild(btn);
+        });
+    }
+
+    const dayGrid = document.querySelector('.tactile-grid[data-group="day"]');
+    if (dayGrid) {
+        dayGrid.innerHTML = '';
+        DATE_CONFIG.days.forEach((d, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 't-key' + (i === 0 ? ' active' : '');
+            btn.dataset.val = d;
+            btn.textContent = d;
+            dayGrid.appendChild(btn);
+        });
+    }
+
+    const dots = Array.from(document.querySelectorAll('.p-dot'));
+    function goScene(num, statusText) {
+        [1, 2, 3, 4].forEach((n) => {
+            $(`scene${n}`).hidden = n !== num;
+        });
+        dots.forEach((d, i) => {
+            d.classList.toggle('active', i === num - 1);
+            d.classList.toggle('done', i < num - 1);
+        });
+        $('topStatus').textContent = statusText;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // SCENE 1: Drop tonearm & spin vinyl, then glide to Scene 2
+    $('dropNeedleBtn').addEventListener('click', () => {
+        $('tonearm').classList.add('dropped');
+        $('vinylDisc').classList.add('spinning');
+        $('topStatus').textContent = 'ÇALIYOR ▶';
+        $('dropNeedleBtn').disabled = true;
+        setTimeout(() => goScene(2, 'ADIM 01 / 03'), 750);
+    });
+
+    // SCENE 2: Flip 3 coasters to unlock the question
+    const flipped = new Set();
+    document.querySelectorAll('.coaster').forEach((card) => {
+        card.addEventListener('click', () => {
+            card.classList.toggle('flipped');
+            flipped.add(card.dataset.idx);
+            if (flipped.size >= 3) {
+                $('questionSheet').hidden = false;
+                $('topStatus').textContent = 'SORU AÇILDI';
+            }
+        });
+    });
+
+    // Witty "404 Stokta Yok" No button
+    const noMessages = [
+        "HATA 404: 'Hayır' seçeneği geçici olarak stokta yok.",
+        "SİSTEM UYARISI: Kahveler benden, tekrar dene ☕",
+        "ONAY GEREKİYOR: Bu buton artık 'Evet' olarak güncellendi →",
+    ];
+    $('noDateBtn').addEventListener('click', () => {
+        state.noClicks++;
+        const toast = $('noErrorToast');
+        toast.hidden = false;
+        toast.textContent = noMessages[Math.min(state.noClicks - 1, noMessages.length - 1)];
+        toast.style.animation = 'none';
+        void toast.offsetWidth;
+        toast.style.animation = '';
+
+        if (state.noClicks >= 3) {
+            $('noDateBtn').textContent = 'Peki tamam, çıkalım :)';
+            $('noDateBtn').addEventListener('click', () => goScene(3, 'MİKSER AÇIK'), { once: true });
+        }
+    });
+
+    $('yesDateBtn').addEventListener('click', () => goScene(3, 'MİKSER AÇIK'));
+
+    // SCENE 3: Tactile Date Mixer + Live Receipt Sync
+    function syncReceipt() {
+        $('rPlace').textContent = state.place;
+        $('rDay').textContent = state.day;
+        $('rVibe').textContent = state.vibe;
+        $('fPlace').textContent = state.place;
+        $('fDay').textContent = state.day;
+        $('fVibe').textContent = state.vibe;
+    }
+    syncReceipt();
+
+    document.querySelectorAll('.tactile-grid').forEach((grid) => {
+        const group = grid.dataset.group;
+        grid.addEventListener('click', (e) => {
+            const key = e.target.closest('.t-key');
+            if (!key) return;
+            grid.querySelectorAll('.t-key').forEach((k) => k.classList.remove('active'));
+            key.classList.add('active');
+            state[group] = key.dataset.val;
+            syncReceipt();
+        });
+    });
+
+    $('vibeSlider').addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        state.vibe = v < 34 ? 'Sakin & Keyifli' : v < 68 ? 'Dengeli & Tatlı' : 'Eğlence & Macera';
+        $('vibeReadout').textContent = state.vibe;
+        syncReceipt();
+    });
+
+    // SCENE 3 -> SCENE 4: Print thermal receipt + slam rubber stamp
+    $('printReceiptBtn').addEventListener('click', () => {
+        syncReceipt();
+        goScene(4, 'ONAYLANDI ✓');
+    });
+
+    $('backEditBtn').addEventListener('click', () => goScene(3, 'MİKSER AÇIK'));
+
+    function buildMessage() {
+        return `Date fişim kesildi! ☕✨\n• Mekan: ${state.place}\n• Gün: ${state.day}\n• Vibe: ${state.vibe}\n• Hesap: 0,00 ₺ (Senden :))`;
+    }
+
+    $('sendWaBtn').addEventListener('click', () => {
+        const msg = encodeURIComponent(buildMessage());
+        const phone = (DATE_CONFIG.whatsappPhone || '').replace(/\D/g, '');
+        const url = phone
+            ? `https://wa.me/${phone}?text=${msg}`
+            : `https://wa.me/?text=${msg}`;
+        window.open(url, '_blank', 'noopener');
+    });
+
+    $('copyPlanBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(buildMessage()).then(() => {
+            $('copyPlanBtn').textContent = 'Fiş Kopyalandı ✓';
+            setTimeout(() => { $('copyPlanBtn').textContent = 'Planı Kopyala'; }, 2200);
+        });
+    });
+})();

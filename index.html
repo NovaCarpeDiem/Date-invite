@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIDE A · Sana Özel Davet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2.0">
+</head>
+<body>
+    <!-- Editorial Top Strip -->
+    <header class="topbar">
+        <span class="mono-tag">EDITION № 001</span>
+        <div class="progress-dots" id="progressDots" aria-label="İlerleme">
+            <span class="p-dot active"></span>
+            <span class="p-dot"></span>
+            <span class="p-dot"></span>
+            <span class="p-dot"></span>
+        </div>
+        <span class="mono-tag" id="topStatus">BEKLİYOR</span>
+    </header>
+
+    <main class="desk">
+        <!-- SCENE 1: TACTILE VINYL PLAYER INTRO -->
+        <section class="scene" id="scene1">
+            <div class="vinyl-deck">
+                <div class="vinyl-platter">
+                    <div class="vinyl-disc" id="vinylDisc">
+                        <div class="vinyl-grooves"></div>
+                        <div class="vinyl-label">
+                            <span>SIDE A</span>
+                            <strong id="vinylName">ZEYNEP</strong>
+                        </div>
+                        <div class="vinyl-spindle"></div>
+                    </div>
+                    <div class="tonearm" id="tonearm">
+                        <div class="tonearm-base"></div>
+                        <div class="tonearm-stick"></div>
+                        <div class="tonearm-head"></div>
+                    </div>
+                </div>
+
+                <div class="deck-copy">
+                    <span class="eyebrow">SANA KÜÇÜK BİR ŞEY HAZIRLADIM</span>
+                    <h1 class="editorial-h1">Sıradan bir mesaj atmak <em>istemedim.</em></h1>
+                    <p class="deck-sub">
+                        İğneyi plağa bırak, 30 saniyelik mini bir sürprizim var.
+                    </p>
+                    <button type="button" class="btn-ink" id="dropNeedleBtn">
+                        <span class="btn-dot"></span>
+                        İğneyi Bırak &amp; Başla
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 2: 3 FLIPPING COASTER CARDS + THE QUESTION -->
+        <section class="scene" id="scene2" hidden>
+            <div class="scene-head">
+                <span class="eyebrow">ADIM 01 · KARTLARI ÇEVİR</span>
+                <h2 class="editorial-h2">Önce şu 3 karta dokun.</h2>
+            </div>
+
+            <div class="coaster-grid" id="coasterGrid">
+                <button type="button" class="coaster" data-idx="0">
+                    <div class="coaster-inner">
+                        <div class="coaster-front">
+                            <span class="mono-num">01</span>
+                            <span class="coaster-tap">Dokun ↻</span>
+                        </div>
+                        <div class="coaster-back">
+                            <span class="mono-num">01</span>
+                            <p>Uzun zamandır aklımdaydı ama doğru anı bekledim.</p>
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" class="coaster" data-idx="1">
+                    <div class="coaster-inner">
+                        <div class="coaster-front">
+                            <span class="mono-num">02</span>
+                            <span class="coaster-tap">Dokun ↻</span>
+                        </div>
+                        <div class="coaster-back">
+                            <span class="mono-num">02</span>
+                            <p>Seninle sohbet ederken zaman gerçekten çok hızlı geçiyor.</p>
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" class="coaster" data-idx="2">
+                    <div class="coaster-inner">
+                        <div class="coaster-front">
+                            <span class="mono-num">03</span>
+                            <span class="coaster-tap">Dokun ↻</span>
+                        </div>
+                        <div class="coaster-back">
+                            <span class="mono-num">03</span>
+                            <p>Bunu güzel bir buluşmayla taçlandıralım dedim.</p>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Question reveals smoothly once cards are explored (or right below) -->
+            <div class="question-sheet" id="questionSheet" hidden>
+                <span class="eyebrow vermilion">SORU GELİYOR</span>
+                <h2 class="editorial-h2">Benimle bir date'e çıkar mısın?</h2>
+                <div class="answer-row">
+                    <button type="button" class="btn-vermilion" id="yesDateBtn">Evet, çıkarım!</button>
+                    <button type="button" class="btn-outline" id="noDateBtn">Hayır</button>
+                </div>
+                <div class="error-toast" id="noErrorToast" hidden></div>
+            </div>
+        </section>
+
+        <!-- SCENE 3: SWISS TACTILE DATE MIXER + LIVE RECEIPT -->
+        <section class="scene" id="scene3" hidden>
+            <div class="mixer-layout">
+                <div class="mixer-controls">
+                    <span class="eyebrow">ADIM 02 · DATE MİKSERİ</span>
+                    <h2 class="editorial-h2">Planı beraber ayarlayalım.</h2>
+
+                    <div class="control-block">
+                        <span class="mono-label">01 / MEKAN</span>
+                        <div class="tactile-grid" data-group="place">
+                            <button type="button" class="t-key active" data-val="3. Nesil Kahveci">☕ 3. Nesil Kahve</button>
+                            <button type="button" class="t-key" data-val="İtalyan Restoranı">🍝 İtalyan Yemeği</button>
+                            <button type="button" class="t-key" data-val="Sahil & Gün Batımı">🌅 Sahil Yürüyüşü</button>
+                            <button type="button" class="t-key" data-val="Butik Sinema">🎬 Butik Sinema</button>
+                        </div>
+                    </div>
+
+                    <div class="control-block">
+                        <span class="mono-label">02 / GÜN</span>
+                        <div class="tactile-grid tactile-3" data-group="day">
+                            <button type="button" class="t-key active" data-val="Cuma Akşamı">Cuma</button>
+                            <button type="button" class="t-key" data-val="Cumartesi">Cumartesi</button>
+                            <button type="button" class="t-key" data-val="Pazar">Pazar</button>
+                        </div>
+                    </div>
+
+                    <div class="control-block">
+                        <div class="slider-head">
+                            <span class="mono-label">03 / VİBE AYARI</span>
+                            <span class="mono-val" id="vibeReadout">Sakin &amp; Keyifli</span>
+                        </div>
+                        <input type="range" id="vibeSlider" class="swiss-slider" min="0" max="100" value="35">
+                        <div class="slider-labels">
+                            <span>Sakin Sohbet</span>
+                            <span>Dengeli</span>
+                            <span>Eğlence &amp; Macera</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-vermilion full-w" id="printReceiptBtn">
+                        Fişi Yazdır &amp; Onayla ↵
+                    </button>
+                </div>
+
+                <!-- Live Thermal Receipt Preview -->
+                <aside class="receipt-slot">
+                    <div class="slot-mouth"></div>
+                    <div class="receipt-paper" id="liveReceipt">
+                        <div class="r-head">
+                            <strong>DATE ADİSYONU</strong>
+                            <span id="rCouple">ZEYNEP × ALİ</span>
+                        </div>
+                        <div class="r-line"></div>
+                        <div class="r-row"><span>MEKAN</span><strong id="rPlace">3. Nesil Kahveci</strong></div>
+                        <div class="r-row"><span>GÜN</span><strong id="rDay">Cuma Akşamı</strong></div>
+                        <div class="r-row"><span>VİBE</span><strong id="rVibe">Sakin &amp; Keyifli</strong></div>
+                        <div class="r-line"></div>
+                        <div class="r-row r-total"><span>TOPLAM</span><strong>0,00 ₺ (BENDEN)</strong></div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- SCENE 4: PRINTED RECEIPT + SLAMMING RUBBER STAMP -->
+        <section class="scene" id="scene4" hidden>
+            <div class="final-wrap">
+                <div class="receipt-slot final-slot">
+                    <div class="slot-mouth"></div>
+                    <div class="receipt-paper printed" id="finalReceipt">
+                        <div class="rubber-stamp" id="rubberStamp">ONAYLANDI</div>
+                        <div class="r-head">
+                            <strong>RESMİ DATE FİŞİ № 001</strong>
+                            <span id="fCouple">ZEYNEP × ALİ</span>
+                        </div>
+                        <div class="r-line"></div>
+                        <div class="r-row"><span>MEKAN</span><strong id="fPlace">3. Nesil Kahveci</strong></div>
+                        <div class="r-row"><span>GÜN</span><strong id="fDay">Cuma Akşamı</strong></div>
+                        <div class="r-row"><span>VİBE</span><strong id="fVibe">Sakin &amp; Keyifli</strong></div>
+                        <div class="r-row"><span>İPTAL HAKKI</span><strong>YOK :)</strong></div>
+                        <div class="r-line"></div>
+                        <div class="r-row r-total"><span>TOPLAM</span><strong>0,00 ₺ (BENDEN)</strong></div>
+                        <div class="r-barcode" aria-hidden="true">||| || ||| | || |||| | ||| || | ||||</div>
+                        <div class="r-foot">GÖRÜŞMEK ÜZERE ♥</div>
+                    </div>
+                </div>
+
+                <div class="final-actions">
+                    <button type="button" class="btn-vermilion" id="sendWaBtn">WhatsApp'tan Fişi Yolla</button>
+                    <button type="button" class="btn-outline" id="copyPlanBtn">Planı Kopyala</button>
+                    <button type="button" class="btn-ghost" id="backEditBtn">← Planı değiştir</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js?v=2.0"></script>
+</body>
+</html>
