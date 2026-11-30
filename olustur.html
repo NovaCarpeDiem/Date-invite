@@ -197,7 +197,8 @@
                 <span class="eyebrow vermilion">SİPARİŞ LİNKİ HAZIR ✓</span>
                 <input type="text" id="generatedUrl" class="link-box" readonly>
                 <div class="result-btns">
-                    <button type="button" class="btn-vermilion" id="copyLinkBtn">Linki Kopyala</button>
+                    <button type="button" class="btn-vermilion" id="shortenBtn">Linki Kısalt ✨</button>
+                    <button type="button" class="btn-outline" id="copyLinkBtn">Linki Kopyala</button>
                     <a class="btn-outline" id="openPreviewBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">Yeni Sekmede Aç ↗</a>
                     <a class="btn-outline" id="shareWaBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">WhatsApp'tan At</a>
                 </div>
@@ -216,7 +217,6 @@
     <script>
         (function () {
             const $ = (id) => document.getElementById(id);
-            let currentQrUrl = '';
 
             function normalizePhone(raw) {
                 let d = (raw || '').replace(/\D/g, '');
@@ -228,19 +228,53 @@
                 return d;
             }
 
+            const DEFAULTS = {
+                headline: 'Sıradan bir mesaj atmak istemedim.',
+                question: "Benimle bir date'e çıkar mısın?",
+                cards: [
+                    'Uzun zamandır aklımdaydı ama doğru anı bekledim.',
+                    'Seninle sohbet ederken zaman gerçekten çok hızlı geçiyor.',
+                    'Bunu güzel bir buluşmayla taçlandıralım dedim.',
+                ],
+                places: ['☕ 3. Nesil Kahve', '🍝 İtalyan Yemeği', '🌅 Sahil Yürüyüşü', '🎬 Butik Sinema'],
+                days: ['Cuma Akşamı', 'Cumartesi', 'Pazar'],
+            };
+
+            let currentPhone = '';
+            let currentQrUrl = '';
+
+            function updateResultLinks(url) {
+                $('generatedUrl').value = url;
+                $('openPreviewBtn').href = url;
+                const waText = encodeURIComponent('Sana küçük bir sürprizim var ✨ ' + url);
+                $('shareWaBtn').href = currentPhone
+                    ? `https://wa.me/${currentPhone}?text=${waText}`
+                    : `https://wa.me/?text=${waText}`;
+                currentQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=${encodeURIComponent(url)}`;
+                $('qrImg').src = currentQrUrl;
+            }
+
             $('orderForm').addEventListener('submit', (e) => {
                 e.preventDefault();
-                const payload = {
-                    herName: $('herName').value.trim() || 'Defne',
-                    hisName: $('hisName').value.trim() || 'Emre',
-                    whatsappPhone: normalizePhone($('whatsappPhone').value.trim()),
-                    songUrl: $('songUrl').value.trim(),
-                    headline: $('headline').value.trim(),
-                    question: $('question').value.trim(),
-                    cards: [$('card1').value.trim(), $('card2').value.trim(), $('card3').value.trim()],
-                    places: $('places').value.split(',').map((s) => s.trim()).filter(Boolean),
-                    days: $('days').value.split(',').map((s) => s.trim()).filter(Boolean),
-                };
+                const herName = $('herName').value.trim() || 'Defne';
+                const hisName = $('hisName').value.trim() || 'Emre';
+                currentPhone = normalizePhone($('whatsappPhone').value.trim());
+                const songUrl = $('songUrl').value.trim();
+                const headline = $('headline').value.trim();
+                const question = $('question').value.trim();
+                const cards = [$('card1').value.trim(), $('card2').value.trim(), $('card3').value.trim()];
+                const places = $('places').value.split(',').map((s) => s.trim()).filter(Boolean);
+                const days = $('days').value.split(',').map((s) => s.trim()).filter(Boolean);
+
+                // Compact payload: 1-letter keys & omit unchanged defaults to keep URL short
+                const payload = { a: herName, b: hisName };
+                if (currentPhone) payload.w = currentPhone;
+                if (songUrl) payload.s = songUrl;
+                if (headline && headline !== DEFAULTS.headline) payload.h = headline;
+                if (question && question !== DEFAULTS.question) payload.q = question;
+                if (JSON.stringify(cards) !== JSON.stringify(DEFAULTS.cards)) payload.c = cards;
+                if (JSON.stringify(places) !== JSON.stringify(DEFAULTS.places)) payload.p = places;
+                if (JSON.stringify(days) !== JSON.stringify(DEFAULTS.days)) payload.d = days;
 
                 const jsonStr = JSON.stringify(payload);
                 const encoded = encodeURIComponent(btoa(unescape(encodeURIComponent(jsonStr))));
@@ -255,18 +289,31 @@
                 }
 
                 const finalUrl = `${base}?d=${encoded}`;
-                $('generatedUrl').value = finalUrl;
-                $('openPreviewBtn').href = finalUrl;
-                const waText = encodeURIComponent('Sana küçük bir sürprizim var ✨ ' + finalUrl);
-                $('shareWaBtn').href = payload.whatsappPhone
-                    ? `https://wa.me/${payload.whatsappPhone}?text=${waText}`
-                    : `https://wa.me/?text=${waText}`;
-
-                currentQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=${encodeURIComponent(finalUrl)}`;
-                $('qrImg').src = currentQrUrl;
+                $('shortenBtn').textContent = 'Linki Kısalt ✨';
+                $('shortenBtn').disabled = false;
+                updateResultLinks(finalUrl);
 
                 $('resultCard').hidden = false;
                 $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            $('shortenBtn').addEventListener('click', async () => {
+                const longUrl = $('generatedUrl').value;
+                if (!longUrl) return;
+                const btn = $('shortenBtn');
+                btn.disabled = true;
+                btn.textContent = 'Kısaltılıyor...';
+                try {
+                    const res = await fetch(`https://clck.ru/--?url=${encodeURIComponent(longUrl)}`);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const shortUrl = (await res.text()).trim();
+                    if (!shortUrl.startsWith('http')) throw new Error('Invalid response');
+                    updateResultLinks(shortUrl);
+                    btn.textContent = 'Kısaltıldı ✓';
+                } catch {
+                    btn.textContent = 'Tekrar Dene';
+                    btn.disabled = false;
+                }
             });
 
             $('copyLinkBtn').addEventListener('click', () => {

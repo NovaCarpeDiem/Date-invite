@@ -24,14 +24,31 @@ function loadConfigFromUrl() {
         const raw = params.get("d") || (window.location.hash.startsWith("#d=") ? window.location.hash.slice(3) : "");
         if (!raw) return { ...DEFAULT_CONFIG };
         const json = decodeURIComponent(escape(atob(decodeURIComponent(raw))));
-        const parsed = JSON.parse(json);
-        return {
-            ...DEFAULT_CONFIG,
-            ...parsed,
-            cards: Array.isArray(parsed.cards) && parsed.cards.length === 3 ? parsed.cards : DEFAULT_CONFIG.cards,
-            places: Array.isArray(parsed.places) && parsed.places.length > 0 ? parsed.places : DEFAULT_CONFIG.places,
-            days: Array.isArray(parsed.days) && parsed.days.length > 0 ? parsed.days : DEFAULT_CONFIG.days,
+        const p = JSON.parse(json);
+        const parsed = {
+            herName: p.a ?? p.herName,
+            hisName: p.b ?? p.hisName,
+            whatsappPhone: p.w ?? p.whatsappPhone,
+            songUrl: p.s ?? p.songUrl,
+            headline: p.h ?? p.headline,
+            subtitle: p.u ?? p.subtitle,
+            question: p.q ?? p.question,
+            cards: p.c ?? p.cards,
+            places: p.p ?? p.places,
+            days: p.d ?? p.days,
         };
+        const out = { ...DEFAULT_CONFIG };
+        if (parsed.herName) out.herName = parsed.herName;
+        if (parsed.hisName) out.hisName = parsed.hisName;
+        if (parsed.whatsappPhone !== undefined) out.whatsappPhone = parsed.whatsappPhone;
+        if (parsed.songUrl) out.songUrl = parsed.songUrl;
+        if (parsed.headline) out.headline = parsed.headline;
+        if (parsed.subtitle) out.subtitle = parsed.subtitle;
+        if (parsed.question) out.question = parsed.question;
+        if (Array.isArray(parsed.cards) && parsed.cards.length === 3) out.cards = parsed.cards;
+        if (Array.isArray(parsed.places) && parsed.places.length > 0) out.places = parsed.places;
+        if (Array.isArray(parsed.days) && parsed.days.length > 0) out.days = parsed.days;
+        return out;
     } catch {
         return { ...DEFAULT_CONFIG };
     }
